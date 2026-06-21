@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Dashboard</h1>
+  <p><a href="{{ url_for('panel.create_server') }}">Create new server</a> | <a href="{{ url_for('auth.logout') }}">Logout</a></p>
+  {% if servers %}
+    <ul>
+      {% for server in servers %}
+        <li>{{ server.name }} (port {{ server.port }}, ram {{ server.ram_mb }}MB)</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No servers yet.</p>
+  {% endif %}
+{% endblock %}

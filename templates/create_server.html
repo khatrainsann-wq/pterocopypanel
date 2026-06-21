@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Create Minecraft Server</h1>
+  <form method="post" enctype="multipart/form-data">
+    <label>Server Name<br><input type="text" name="name"></label><br>
+    <label>Port<br><input type="text" name="port" value="25565"></label><br>
+    <label>RAM (MB)<br><input type="text" name="ram_mb" value="1024"></label><br>
+    <label>Server JAR<br><input type="file" name="jar"></label><br>
+    <button type="submit">Create Server</button>
+  </form>
+{% endblock %}

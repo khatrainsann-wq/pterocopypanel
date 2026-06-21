@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>{{ server.name }} - File Manager</h1>
+  <p><a href="{{ url_for('panel.server_details', server_id=server.id) }}">Back to Server</a></p>
+
+  <p>
+    Current path: /{% if folder %}{{ folder }}{% endif %}
+    {% if folder %}
+      | <a href="{{ url_for('panel.server_files', server_id=server.id) }}">Root</a>
+    {% endif %}
+  </p>
+
+  <table border="1" style="width: 100%; margin-top: 10px;">
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Size</th>
+      <th>Actions</th>
+    </tr>
+    {% if files %}
+      {% for file in files %}
+        <tr>
+          <td>
+            {% if file.is_dir %}
+              <a href="{{ url_for('panel.server_files', server_id=server.id, folder=folder+'/'+file.name if folder else file.name) }}">{{ file.name }}/</a>
+            {% else %}
+              {{ file.name }}
+            {% endif %}
+          </td>
+          <td>{% if file.is_dir %}Directory{% else %}File{% endif %}</td>
+          <td>{{ file.size }} bytes</td>
+          <td>
+            {% if not file.is_dir %}
+              <a href="{{ url_for('panel.view_file', server_id=server.id, path=folder+'/'+file.name if folder else file.name) }}">View</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    {% else %}
+      <tr><td colspan="4">No files found.</td></tr>
+    {% endif %}
+  </table>
+{% endblock %}

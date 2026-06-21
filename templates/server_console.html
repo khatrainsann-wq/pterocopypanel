@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>{{ server.name }} - Console</h1>
+  <p><a href="{{ url_for('panel.server_details', server_id=server.id) }}">Back to Server</a></p>
+
+  <div id="console" style="background: #000; color: #0f0; padding: 10px; height: 400px; overflow-y: auto; font-family: monospace; font-size: 12px; border: 1px solid #ccc;">
+    <p>Console output will appear here...</p>
+  </div>
+
+  <div>
+    <input type="text" id="commandInput" placeholder="Enter command..." style="width: 100%; padding: 5px; margin-top: 10px;">
+    <button id="sendCommand">Send Command</button>
+  </div>
+
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script>
+    const socket = io();
+    const serverId = {{ server.id }};
+    const consoleDiv = document.getElementById('console');
+    const commandInput = document.getElementById('commandInput');
+    const sendButton = document.getElementById('sendCommand');
+
+    socket.on('connect', function() {
+      socket.emit('join_server_console', {server_id: serverId});
+    });
+
+    socket.on('console_output', function(data) {
+      consoleDiv.innerHTML += data.message + '<br>';
+      consoleDiv.scrollTop = consoleDiv.scrollHeight;
+    });
+
+    sendButton.addEventListener('click', function() {
+      const cmd = commandInput.value.trim();
+      if (cmd) {
+        socket.emit('send_command', {server_id: serverId, command: cmd});
+        commandInput.value = '';
+      }
+    });
+
+    commandInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendButton.click();
+    });
+  </script>
+{% endblock %}

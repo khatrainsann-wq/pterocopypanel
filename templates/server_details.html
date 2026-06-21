@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>{{ server.name }} ({{ server.status }})</h1>
+  <p>
+    <a href="{{ url_for('panel.dashboard') }}">Back to Dashboard</a>
+    | <a href="{{ url_for('panel.server_console', server_id=server.id) }}">Console</a>
+    | <a href="{{ url_for('panel.server_logs', server_id=server.id) }}">Logs</a>
+    | <a href="{{ url_for('panel.server_files', server_id=server.id) }}">Files</a>
+  </p>
+
+  <h3>Server Information</h3>
+  <ul>
+    <li>UUID: {{ server.uuid }}</li>
+    <li>Port: {{ server.port }}</li>
+    <li>RAM: {{ server.ram_mb }} MB</li>
+    <li>Status: {{ server.status }}</li>
+    <li>Docker ID: {{ server.docker_id or 'N/A' }}</li>
+    <li>Created: {{ server.created_at }}</li>
+  </ul>
+
+  <h3>Actions</h3>
+  <form method="post" style="display: inline;">
+    <button type="submit" formaction="{{ url_for('panel.start_server', server_id=server.id) }}">Start Server</button>
+    <button type="submit" formaction="{{ url_for('panel.stop_server', server_id=server.id) }}">Stop Server</button>
+    <button type="submit" formaction="{{ url_for('panel.delete_server', server_id=server.id) }}" onclick="return confirm('Are you sure?');">Delete Server</button>
+  </form>
+{% endblock %}
